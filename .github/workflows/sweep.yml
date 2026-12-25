@@ -52,7 +52,7 @@ jobs:
           print('SWEEP_SHARD', shard, 'PORTS', len(ports), 'RANGE', a, b, 'TMO', tmo, 'CONC', conc, 'EGRESS_IP', egress(), flush=True)
           opens=[]; done=0; t0=time.time(); sem=asyncio.Semaphore(conc)
           async def one(p):
-              nonlocal done
+              global done
               async with sem:
                   try:
                       r,w=await asyncio.wait_for(asyncio.open_connection(host,p), timeout=tmo)
